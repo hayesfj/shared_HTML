@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joe's Momentum Review</title>
+<style>
+:root{--bg:#fbfbf9;--fg:#20262b;--muted:#5d6870;--line:#d9dedf;--accent:#0b6e63;--q:#e9f2f0}
+@media (prefers-color-scheme:dark){:root{--bg:#15191c;--fg:#e4e8ea;--muted:#9aa6ad;--line:#343c41;--accent:#5fc4b5;--q:#1d2b2a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 8px}
+h2{font-size:1.15rem;margin:0 0 20px;padding:14px 16px;background:var(--q);border-radius:8px}
+h2 span{display:block;font-size:.85rem;font-weight:500;color:var(--muted)}
+h3{font-size:1.05rem;color:var(--accent);margin:26px 0 6px}
+section{margin-top:44px}
+.meta,.note{color:var(--muted);font-size:.93rem}
+.note{border-top:1px solid var(--line);padding-top:16px;margin-top:44px}
+a{color:var(--accent)}
+li{margin:6px 0}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:540px;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+@media print{body{font-size:11pt;background:#fff;color:#000}main{max-width:none;padding:0}h2,h3{break-after:avoid}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Joe's Momentum Review</h1>
+<p class="meta">A conversation with Claude on December 31, 2026, about Joe 09's "Mean Reversion" post on the Trading Edge Forum Board, posted December 29, 2026.<br>
+<a href="https://tradingedge.club/posts/112180906/comments/157168223">Open the original post</a></p>
+</header>
+
+<section>
+<h2><span>Question 1</span>Analyze this post and the comments. Provide a concise explanation.</h2>
+<p><strong>In short:</strong> Joe 09 built a custom indicator that flags when price is statistically stretched. He pairs it with RSI to find reversals, and the comments are about avoiding false signals when the market is trending.</p>
+<h3>The post</h3>
+<ul>
+<li><strong>The tool:</strong> It projects an expected price range from a weighted close and random-walk math, drawn as bands around price. His example is a daily QQQ chart with RSI and SMI (a momentum oscillator) below.</li>
+<li><strong>When they agree:</strong> This adds confidence. For example, RSI bottoming at or above 40 suggests an uptrend is continuing.</li>
+<li><strong>When they diverge:</strong> This is the trade he wants. Price is at an extreme while RSI shows the trend weakening (possible top) or improving (possible bottom).</li>
+<li><strong>What he avoids:</strong> He skips plain overbought/oversold trades, since those conditions can last a long time.</li>
+<li><strong>His problem:</strong> It's hard to tell a temporary stretch from a real trend change.</li>
+</ul>
+<h3>The comments</h3>
+<ul>
+<li><strong>Frank H</strong> suggests adding PPO, a percentage-based cousin of MACD, along with a volume squeeze. He likes PPO crossing above its signal line from well below zero, and also PPO crossing above zero. He cites QQQ's cross on the 15th.</li>
+<li><strong>Joe's update</strong> adds a 10-day lookback to define "trending," with red and green bands that adjust to it. The original bands stay in gray.</li>
+<li><strong>His revised rules</strong> are to look for divergence trades outside the original bands, and take quick mean-reversion trades off the "opposite side" bands.</li>
+<li><strong>His check</strong> is a chart of a different ticker and time period, to show he isn't overfitting.</li>
+</ul>
+<h3>Claude's take</h3>
+<p>The logic is sound, because adjusting for trend targets a well-known weakness of mean reversion. The evidence is still thin: a few hand-marked signals and one extra chart, with no win rate, exits, stops or backtest. RSI, SMI and PPO also all derive from price, so their agreement isn't fully independent confirmation. Volume would add more new information.</p>
+</section>
+
+<section>
+<h2><span>Question 2</span>Explain his revised rules more thoroughly.</h2>
+<p>Joe's second chart clears up most of the ambiguity. It shows daily SPY from late 2020 through 2021. He doesn't publish the formula, so some of this is inferred from the chart.</p>
+<h3>What changed in the bands</h3>
+<ul>
+<li><strong>Gray lines (original):</strong> the outer limits of where the model expects price to be. Outside them, price is statistically stretched.</li>
+<li><strong>Red and green lines (new):</strong> upper and lower bands that adjust to the last 10 days of trend.</li>
+<li><strong>In an uptrend,</strong> the green lower band moves up, closer to price, because pullbacks tend to be shallow and may never reach the gray line.</li>
+<li><strong>In a downtrend,</strong> the red upper band moves down, because bounces tend to be weak. This shows briefly around September–October 2021.</li>
+</ul>
+<h3>Rule 1: Divergence trades outside the gray bands</h3>
+<p>These are the bigger reversal setups, and they need two things:</p>
+<ol>
+<li>Price pushes beyond a gray band.</li>
+<li>RSI disagrees. For example, price makes a higher high while RSI makes a lower high (bearish), or the reverse at a low (bullish).</li>
+</ol>
+<p>A stretched price isn't enough, because strong trends can ride along a band for weeks. SPY hugs its upper band for much of this chart.</p>
+<h3>Rule 2: Quick trades off the opposite band</h3>
+<p>These are short trades in the direction of the trend:</p>
+<ul>
+<li><strong>Uptrend:</strong> buy a dip to the green band, aiming for a fast bounce.</li>
+<li><strong>Downtrend:</strong> short a bounce to the red band, aiming for a fast drop.</li>
+</ul>
+<p>His reasoning is that market conditions rarely change in a single day, so the recent trend will probably hold long enough for a quick move.</p>
+<h3>Where it can fail</h3>
+<ul>
+<li><strong>Trend changes:</strong> a 10-day lookback reacts late. In September 2021, SPY fell through the green band and kept dropping toward the lower gray one, so an early dip buyer would have been caught.</li>
+<li><strong>A friendly test:</strong> 2021 was a strong uptrend, so most dip buying worked. A choppy or falling year like 2022 would be a tougher check.</li>
+<li><strong>Missing pieces:</strong> he gives no entry trigger, stop, target or holding period.</li>
+</ul>
+<p><strong>A question to ask him:</strong> "What tells you a touch of the green band is a dip rather than the start of a breakdown?" That's the main question his rules leave open.</p>
+</section>
+
+<section>
+<h2><span>Question 3</span>How similar is this to a Bollinger Band?</h2>
+<p>They're close relatives. Both draw a middle estimate with an upper and lower band, and both treat a move to the edge as "stretched." The difference is in how the bands are built, and Joe hasn't shared his formula, so his side is based on his description and charts.</p>
+<div class="wrap"><table>
+<thead><tr><th scope="col">Feature</th><th scope="col">Bollinger Bands</th><th scope="col">Joe's indicator</th></tr></thead>
+<tbody>
+<tr><th scope="row">Center</th><td>Simple moving average, usually 20 days</td><td>Based on a weighted close</td></tr>
+<tr><th scope="row">Band width</th><td>Usually 2 standard deviations of recent prices</td><td>Expected range from random-walk math</td></tr>
+<tr><th scope="row">Question it asks</th><td>Is price far from its recent average?</td><td>Is price beyond where it would be expected to go?</td></tr>
+<tr><th scope="row">Trend adjustment</th><td>None beyond the average itself moving</td><td>Red or green band shifts based on a 10-day trend check</td></tr>
+<tr><th scope="row">Shape</th><td>Symmetrical around the center</td><td>Can be lopsided, with one side pulled closer to price</td></tr>
+</tbody></table></div>
+<h3>The biggest difference: trend adjustment</h3>
+<p>In an uptrend, Bollinger Bands stay evenly spaced around the average, so a shallow dip may never reach the lower band. Joe's green band moves up to catch those dips. The tradeoff is more signals, including more false ones when the trend breaks.</p>
+<h3>Volatility may be handled differently</h3>
+<p>Bollinger Bands visibly pinch and widen as volatility changes, which is the basis of the well-known "squeeze." Random-walk bands usually scale with volatility too, but how his does it isn't clear.</p>
+<h3>Trading them is nearly the same</h3>
+<p>Pairing Bollinger Bands with RSI divergence is a common approach, and it's essentially his Rule 1. Both also share the same weakness: price can ride a band for weeks in a strong trend.</p>
+<h3>Bottom line</h3>
+<p>It's a trend-adjusted variation on the Bollinger idea rather than something fundamentally new. A useful test would be to put standard 20-day, 2-deviation Bollinger Bands on the same SPY and QQQ charts. If they flag mostly the same turning points, his version's extra value comes down to the red and green bands.</p>
+</section>
+
+<p class="note">Lightly edited for reading as a page. Frank H's linked QQQ chart was not reviewed. This is a summary of a forum discussion for information only, not investment advice.</p>
+</main>
+</body>
+</html>
